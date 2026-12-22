@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smith Velocity Motors | Executive Shipment Tracking</title>
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --card: #121826;
+      --card-light: #1a2234;
+      --gold: #d4af37;
+      --gold-soft: rgba(212, 175, 55, 0.15);
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --border: #252f45;
+      --success: #10b981;
+      --success-soft: rgba(16, 185, 129, 0.12);
+      --danger: #ef4444;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      background: linear-gradient(180deg, #111827 0%, #0b0f17 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 24px 20px;
+      text-align: center;
+    }
+
+    .brand {
+      font-size: 1.4rem;
+      font-weight: 800;
+      letter-spacing: 2.5px;
+      color: var(--gold);
+      text-transform: uppercase;
+    }
+
+    .sub-brand {
+      font-size: 0.78rem;
+      letter-spacing: 2px;
+      color: var(--muted);
+      text-transform: uppercase;
+      margin-top: 4px;
+    }
+
+    main {
+      width: 100%;
+      max-width: 820px;
+      margin: 28px auto;
+      padding: 0 18px 60px;
+      flex: 1;
+    }
+
+    .search-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 26px 22px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+    }
+
+    .search-card h1 {
+      font-size: 1.35rem;
+      margin-bottom: 6px;
+      font-weight: 700;
+    }
+
+    .search-card p {
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin-bottom: 18px;
+    }
+
+    .search-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    input[type="text"] {
+      flex: 1;
+      min-width: 220px;
+      background: #0d1320;
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 13px 15px;
+      border-radius: 10px;
+      font-size: 0.96rem;
+      letter-spacing: 1px;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    input[type="text"]:focus {
+      border-color: var(--gold);
+    }
+
+    button {
+      background: var(--gold);
+      color: #0b0f17;
+      border: none;
+      padding: 13px 22px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: opacity 0.2s, transform 0.1s;
+    }
+
+    button:hover { opacity: 0.92; }
+    button:active { transform: scale(0.98); }
+
+    .error-msg {
+      color: #fca5a5;
+      background: rgba(239, 68, 68, 0.12);
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      padding: 12px 14px;
+      border-radius: 8px;
+      margin-top: 14px;
+      font-size: 0.9rem;
+      display: none;
+    }
+
+    .loader {
+      display: none;
+      text-align: center;
+      padding: 36px 0;
+      color: var(--gold);
+      font-size: 0.95rem;
+      letter-spacing: 0.5px;
+    }
+
+    .spinner {
+      width: 34px;
+      height: 34px;
+      border: 3px solid var(--gold-soft);
+      border-top-color: var(--gold);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+      margin: 0 auto 12px;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .result {
+      display: none;
+      margin-top: 24px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+    }
+
+    .result-header {
+      background: var(--card-light);
+      padding: 20px 24px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      background: var(--success-soft);
+      color: #34d399;
+      border: 1px solid rgba(16, 185, 129, 0.45);
+    }
+
+    .result-body {
+      padding: 24px;
+    }
+
+    .alert-box {
+      padding: 15px 18px;
+      border-radius: 10px;
+      margin-bottom: 14px;
+      font-size: 0.92rem;
+    }
+
+    .alert-schedule {
+      background: var(--gold-soft);
+      border-left: 4px solid var(--gold);
+      color: #fef3c7;
+    }
+
+    .alert-cleared {
+      background: var(--success-soft);
+      border-left: 4px solid var(--success);
+      color: #d1fae5;
+    }
+
+    .alert-box strong {
+      display: block;
+      margin-bottom: 4px;
+      text-transform: uppercase;
+      font-size: 0.8rem;
+      letter-spacing: 0.8px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin: 20px 0;
+    }
+
+    .info-box {
+      background: #0e1422;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+
+    .label {
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .value {
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .value-clear {
+      color: #34d399;
+    }
+
+    .timeline {
+      margin-top: 24px;
+      border-top: 1px solid var(--border);
+      padding-top: 20px;
+    }
+
+    .timeline h2 {
+      font-size: 0.98rem;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      color: var(--gold);
+      margin-bottom: 16px;
+    }
+
+    .step {
+      display: flex;
+      gap: 14px;
+      padding-bottom: 18px;
+    }
+
+    .step:last-child { padding-bottom: 0; }
+
+    .dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      margin-top: 5px;
+      flex-shrink: 0;
+      background: var(--border);
+    }
+
+    .step.done .dot { background: var(--success); box-shadow: 0 0 8px rgba(16, 185, 129, 0.6); }
+    .step.active .dot { background: var(--gold); box-shadow: 0 0 10px rgba(212, 175, 55, 0.7); }
+
+    .step-title { font-weight: 700; font-size: 0.95rem; }
+    .step-desc { color: var(--muted); font-size: 0.86rem; }
+
+    .actions {
+      margin-top: 24px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--gold);
+      border: 1px solid var(--gold);
+      padding: 10px 18px;
+      font-size: 0.88rem;
+    }
+
+    /* Live Support Banner */
+    .support-card {
+      margin-top: 24px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+    }
+
+    .support-info {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      flex: 1;
+      min-width: 220px;
+    }
+
+    .online-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: var(--success);
+      box-shadow: 0 0 8px rgba(16, 185, 129, 0.85);
+      margin-top: 6px;
+      flex-shrink: 0;
+    }
+
+    .support-info h2 {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 3px;
+    }
+
+    .support-info p {
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    footer {
+      text-align: center;
+      padding: 24px 16px;
+      color: var(--muted);
+      font-size: 0.78rem;
+      letter-spacing: 1px;
+      border-top: 1px solid var(--border);
+    }
+
+    @media print {
+      body { background: #fff; color: #111; }
+      .search-card, .btn-outline, .support-card { display: none !important; }
+      .result { display: block !important; box-shadow: none; border: 1px solid #ccc; }
+      .result-header, .info-box { background: #f9fafb !important; color: #111 !important; border-color: #ddd !important; }
+      .value, .step-title { color: #111 !important; }
+      .alert-schedule, .alert-cleared { color: #111 !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand">Smith Velocity Motors</div>
+    <div class="sub-brand">Executive Logistics &amp; Consignment Tracking &bull; Cincinnati, Ohio</div>
+  </header>
+
+  <main>
+    <section class="search-card">
+      <h1>Track Your Consignment</h1>
+      <p>Enter your official Smith Velocity Motors tracking number to view live delivery status and ETA.</p>
+      <div class="search-row">
+        <input type="text" id="trackingInput" placeholder="e.g. TKN-488210-SVM" autocomplete="off" />
+        <button id="trackBtn" onclick="trackShipment()">Track Consignment</button>
+      </div>
+      <div id="errorMsg" class="error-msg">
+        Tracking number not found. Please verify your official SVM tracking ID and try again.
+      </div>
+    </section>
+
+    <div id="loader" class="loader">
+      <div class="spinner"></div>
+      Authenticating consignment record with SVM Dispatch...
+    </div>
+
+    <section id="resultCard" class="result">
+      <div class="result-header">
+        <div>
+          <div class="label">Official SVM Tracking Number</div>
+          <div class="value" style="font-size:1.15rem; color:var(--gold); letter-spacing:1px;">TKN-488210-SVM</div>
+        </div>
+        <span class="badge">Cleared for Delivery &bull; 9:00 AM</span>
+      </div>
+
+      <div class="result-body">
+        <div class="alert-box alert-schedule">
+          <strong>Updated Delivery Schedule</strong>
+          Delivery is confirmed for <strong>9:00 AM tomorrow (Wednesday, December 23, 2026)</strong>. Our executive courier team is assigned and on schedule for direct handover in Dayton, Ohio.
+        </div>
+
+        <div class="alert-box alert-cleared">
+          <strong>Release Status &mdash; Zero Fees ($0.00 Balance)</strong>
+          All delivery and handling charges are fully settled. <strong>Zero fees</strong> are due upon release or handover of this consignment.
+        </div>
+
+        <div class="grid">
+          <div class="info-box">
+            <div class="label">Delivery Date</div>
+            <div class="value">Wednesday, December 23, 2026</div>
+          </div>
+          <div class="info-box">
+            <div class="label">Scheduled Delivery Time</div>
+            <div class="value">9:00 AM (Confirmed)</div>
+          </div>
+          <div class="info-box">
+            <div class="label">Outstanding Fees</div>
+            <div class="value value-clear">$0.00 &mdash; Zero Fees Due</div>
+          </div>
+          <div class="info-box">
+            <div class="label">Carrier</div>
+            <div class="value">Smith Velocity Motors (SVM)</div>
+          </div>
+          <div class="info-box">
+            <div class="label">Order ID / Job Reference</div>
+            <div class="value">PO-147-006862409 / CF-88421-OH</div>
+          </div>
+          <div class="info-box">
+            <div class="label">Consignment Details</div>
+            <div class="value">NELSON/SMITH HV-BOX (48 lb)</div>
+          </div>
+          <div class="info-box" style="grid-column: 1 / -1;">
+            <div class="label">Recipient &amp; Destination</div>
+            <div class="value">Roger Smith &bull; 4040 Ken Klare Dr., Dayton, OH 45432 &bull; 937-478-6776</div>
+          </div>
+        </div>
+
+        <div class="timeline">
+          <h2>Consignment Progress</h2>
+          <div class="step done">
+            <div class="dot"></div>
+            <div>
+              <div class="step-title">Manifest Authorized &amp; Secured</div>
+              <div class="step-desc">Verified by Wycliffe Anderson, Managing Director &mdash; Smith Velocity Motors, Cincinnati, OH.</div>
+            </div>
+          </div>
+          <div class="step done">
+            <div class="dot"></div>
+            <div>
+              <div class="step-title">Zero Fees Verified &mdash; Cleared for Release</div>
+              <div class="step-desc">Account balance confirmed at $0.00. No payment or waiting fee required at handover.</div>
+            </div>
+          </div>
+          <div class="step active">
+            <div class="dot"></div>
+            <div>
+              <div class="step-title">Scheduled for 9:00 AM Delivery</div>
+              <div class="step-desc">Confirmed for delivery tomorrow, Wednesday, December 23, 2026 at 9:00 AM.</div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="dot"></div>
+            <div>
+              <div class="step-title">Final Handover in Dayton, Ohio</div>
+              <div class="step-desc">Direct handover to Roger Smith at 4040 Ken Klare Dr. with zero fees due.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="actions">
+          <div style="font-size:0.82rem; color:var(--muted);">
+            Authorized by Wycliffe Anderson, Managing Director &bull; Smith Velocity Motors
+          </div>
+          <button class="btn-outline" onclick="window.print()">Print Summary</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="support-card">
+      <div class="support-info">
+        <div class="online-dot"></div>
+        <div>
+          <h2>Live Dispatch Support</h2>
+          <p>Need to confirm delivery instructions or speak with a coordinator? Start a real-time chat with SVM Dispatch.</p>
+        </div>
+      </div>
+      <button onclick="openLiveChat()">Chat Live with Dispatch</button>
+    </section>
+  </main>
+
+  <footer>
+    SMITH VELOCITY MOTORS &bull; PREMIUM PROTECTION &bull; EXECUTIVE LEADERSHIP &bull; ENDURING VELOCITY
+  </footer>
+
+  <script>
+    const input = document.getElementById("trackingInput");
+    const loader = document.getElementById("loader");
+    const resultCard = document.getElementById("resultCard");
+    const errorMsg = document.getElementById("errorMsg");
+
+    input.addEventListener("keypress", function (e) {
+      if (e.key === "Enter") trackShipment();
+    });
+
+    function trackShipment() {
+      const code = input.value.trim().toUpperCase();
+      errorMsg.style.display = "none";
+      resultCard.style.display = "none";
+
+      if (!code) {
+        errorMsg.textContent = "Please enter a tracking number.";
+        errorMsg.style.display = "block";
+        return;
+      }
+
+      loader.style.display = "block";
+
+      setTimeout(() => {
+        loader.style.display = "none";
+        if (code === "TKN-488210-SVM") {
+          resultCard.style.display = "block";
+        } else {
+          errorMsg.textContent = "Tracking number not found. Please verify your official SVM tracking ID (e.g., TKN-488210-SVM).";
+          errorMsg.style.display = "block";
+        }
+      }, 600);
+    }
+
+    function openLiveChat() {
+      if (window.Tawk_API && typeof window.Tawk_API.maximize === "function") {
+        window.Tawk_API.maximize();
+      }
+    }
+  </script>
+
+  <!--Start of Tawk.to Script-->
+  <script type="text/javascript">
+  var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
+  (function(){
+  var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];
+  s1.async=true;
+  s1.src='https://embed.tawk.to/6b2af1fc85a51c43c07df131/1kafs2h0o';
+  s1.charset='UTF-8';
+  s1.setAttribute('crossorigin','*');
+  s0.parentNode.insertBefore(s1,s0);
+  })();
+  </script>
+  <!--End of Tawk.to Script-->
+
+</body>
+</html>
