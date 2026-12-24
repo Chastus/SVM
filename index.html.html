@@ -1,0 +1,1374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#060912" />
+  <title>Smith Velocity Motors | Executive Consignment Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #060912;
+      --bg-elevated: #0c1220;
+      --card: rgba(16, 23, 38, 0.88);
+      --card-solid: #101726;
+      --card-light: #162035;
+      --gold: #d4af37;
+      --gold-bright: #f1d273;
+      --gold-soft: rgba(212, 175, 55, 0.12);
+      --gold-border: rgba(212, 175, 55, 0.28);
+      --text: #f3f5f9;
+      --muted: #94a3b8;
+      --border: rgba(148, 163, 184, 0.16);
+      --success: #10b981;
+      --success-bright: #34d399;
+      --success-soft: rgba(16, 185, 129, 0.12);
+      --success-border: rgba(16, 185, 129, 0.35);
+      --warn: #f59e0b;
+      --warn-bright: #fbbf24;
+      --warn-soft: rgba(245, 158, 11, 0.12);
+      --warn-border: rgba(245, 158, 11, 0.38);
+      --danger: #f87171;
+      --danger-soft: rgba(239, 68, 68, 0.12);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 50% -10%, rgba(212, 175, 55, 0.12), transparent 52%),
+        radial-gradient(circle at 85% 25%, rgba(30, 58, 138, 0.14), transparent 45%),
+        linear-gradient(rgba(255, 255, 255, 0.018) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.018) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 42px 42px, 42px 42px;
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .mono {
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    /* Top Telemetry Strip */
+    .telemetry-bar {
+      background: rgba(6, 9, 18, 0.92);
+      border-bottom: 1px solid var(--border);
+      padding: 8px 18px;
+      font-size: 0.72rem;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      backdrop-filter: blur(12px);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+
+    .telemetry-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      font-weight: 600;
+      color: #cbd5e1;
+    }
+
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--success);
+      box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+      animation: pulseGreen 2s infinite;
+      flex-shrink: 0;
+    }
+
+    .pulse-dot-warn {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--warn);
+      box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.7);
+      animation: pulseWarn 2s infinite;
+      flex-shrink: 0;
+    }
+
+    @keyframes pulseGreen {
+      0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.65); }
+      70% { box-shadow: 0 0 0 7px rgba(16, 185, 129, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+    }
+
+    @keyframes pulseWarn {
+      0% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.65); }
+      70% { box-shadow: 0 0 0 7px rgba(245, 158, 11, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0); }
+    }
+
+    .telemetry-right {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .nav-chat-link {
+      background: var(--gold-soft);
+      color: var(--gold-bright);
+      border: 1px solid var(--gold-border);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .nav-chat-link:hover {
+      background: var(--gold);
+      color: #060912;
+    }
+
+    /* Brand Header */
+    header {
+      padding: 34px 20px 26px;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+      background: linear-gradient(180deg, rgba(16, 23, 38, 0.55) 0%, rgba(6, 9, 18, 0) 100%);
+    }
+
+    .crest-wrap {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 54px;
+      height: 54px;
+      border-radius: 14px;
+      background: linear-gradient(145deg, rgba(212, 175, 55, 0.16), rgba(16, 23, 38, 0.9));
+      border: 1px solid var(--gold-border);
+      margin-bottom: 12px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+    }
+
+    .brand {
+      font-size: 1.5rem;
+      font-weight: 800;
+      letter-spacing: 3px;
+      background: linear-gradient(90deg, #c69c2b 0%, #f5dc86 50%, #d4af37 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-transform: uppercase;
+    }
+
+    .sub-brand {
+      font-size: 0.76rem;
+      letter-spacing: 2.2px;
+      color: var(--muted);
+      text-transform: uppercase;
+      margin-top: 6px;
+    }
+
+    main {
+      width: 100%;
+      max-width: 860px;
+      margin: 26px auto;
+      padding: 0 16px 96px;
+      flex: 1;
+    }
+
+    /* Cards */
+    .glass-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.48);
+      backdrop-filter: blur(14px);
+    }
+
+    .search-card {
+      padding: 26px 24px;
+      border-color: var(--gold-border);
+    }
+
+    .search-kicker {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 1.8px;
+      color: var(--gold);
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .search-card h1 {
+      font-size: 1.42rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+      letter-spacing: -0.2px;
+    }
+
+    .search-card p {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-bottom: 18px;
+    }
+
+    .search-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    input[type="text"] {
+      flex: 1;
+      min-width: 220px;
+      background: #080d18;
+      border: 1px solid rgba(148, 163, 184, 0.24);
+      color: var(--text);
+      padding: 14px 16px;
+      border-radius: 11px;
+      font-size: 0.96rem;
+      letter-spacing: 1.2px;
+      font-family: "JetBrains Mono", monospace;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    input[type="text"]:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.14);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #e5c35c 0%, #c89d28 100%);
+      color: #060912;
+      border: none;
+      padding: 14px 24px;
+      border-radius: 11px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      letter-spacing: 0.3px;
+      cursor: pointer;
+      transition: transform 0.12s, box-shadow 0.2s, opacity 0.2s;
+      box-shadow: 0 8px 20px rgba(212, 175, 55, 0.24);
+    }
+
+    .btn-primary:hover { opacity: 0.95; box-shadow: 0 10px 26px rgba(212, 175, 55, 0.34); }
+    .btn-primary:active { transform: scale(0.98); }
+
+    .btn-outline {
+      background: rgba(212, 175, 55, 0.06);
+      color: var(--gold-bright);
+      border: 1px solid var(--gold-border);
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.84rem;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .btn-outline:hover {
+      background: var(--gold-soft);
+      border-color: var(--gold);
+    }
+
+    .error-msg {
+      color: #fecaca;
+      background: var(--danger-soft);
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      padding: 12px 15px;
+      border-radius: 10px;
+      margin-top: 14px;
+      font-size: 0.88rem;
+      display: none;
+    }
+
+    /* Loader */
+    .loader {
+      display: none;
+      text-align: center;
+      padding: 40px 20px;
+      margin-top: 20px;
+    }
+
+    .spinner {
+      width: 38px;
+      height: 38px;
+      border: 3px solid var(--gold-soft);
+      border-top-color: var(--gold);
+      border-radius: 50%;
+      animation: spin 0.75s linear infinite;
+      margin: 0 auto 14px;
+    }
+
+    .loader-text {
+      color: var(--gold-bright);
+      font-size: 0.88rem;
+      letter-spacing: 0.5px;
+      font-weight: 500;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* Result Dashboard */
+    .result {
+      display: none;
+      margin-top: 24px;
+      overflow: hidden;
+      animation: fadeUp 0.4s ease-out;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .result-header {
+      background: linear-gradient(90deg, #131c31 0%, #0e1627 100%);
+      padding: 20px 24px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .tracking-id-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .tracking-code {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--gold-bright);
+      letter-spacing: 1px;
+    }
+
+    .copy-chip {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border);
+      color: #cbd5e1;
+      padding: 4px 10px;
+      border-radius: 7px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .copy-chip:hover {
+      border-color: var(--gold);
+      color: var(--gold-bright);
+    }
+
+    .badge-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      background: var(--warn-soft);
+      color: var(--warn-bright);
+      border: 1px solid var(--warn-border);
+    }
+
+    .badge-cleared {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      background: var(--success-soft);
+      color: var(--success-bright);
+      border: 1px solid var(--success-border);
+    }
+
+    .result-body {
+      padding: 24px;
+    }
+
+    /* Countdown Module */
+    .countdown-panel {
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.12) 0%, rgba(16, 23, 38, 0.92) 100%);
+      border: 1px solid var(--gold-border);
+      border-radius: 14px;
+      padding: 18px 20px;
+      margin-bottom: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .countdown-info h2 {
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 1.4px;
+      color: var(--gold-bright);
+      margin-bottom: 4px;
+    }
+
+    .countdown-info p {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .countdown-info span {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--muted);
+      font-weight: 400;
+      margin-top: 2px;
+    }
+
+    .timer-boxes {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .t-box {
+      background: #080d18;
+      border: 1px solid var(--gold-border);
+      border-radius: 10px;
+      padding: 8px 12px;
+      min-width: 58px;
+      text-align: center;
+    }
+
+    .t-num {
+      font-size: 1.18rem;
+      font-weight: 700;
+      color: var(--gold-bright);
+      line-height: 1.1;
+    }
+
+    .t-lbl {
+      font-size: 0.62rem;
+      text-transform: uppercase;
+      letter-spacing: 0.9px;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    /* Fee & Balance Ledger Card */
+    .fee-banner {
+      background: var(--warn-soft);
+      border: 1px solid var(--warn-border);
+      border-left: 4px solid var(--warn);
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin-bottom: 22px;
+    }
+
+    .fee-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .fee-top strong {
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.9px;
+      color: var(--warn-bright);
+    }
+
+    .fee-pill {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(6, 9, 18, 0.55);
+      border: 1px solid var(--warn-border);
+      color: var(--warn-bright);
+    }
+
+    .fee-breakdown {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .fee-stat {
+      background: rgba(6, 9, 18, 0.55);
+      border: 1px solid rgba(245, 158, 11, 0.2);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+
+    .fee-stat-lbl {
+      font-size: 0.66rem;
+      text-transform: uppercase;
+      letter-spacing: 0.9px;
+      color: var(--muted);
+      margin-bottom: 3px;
+    }
+
+    .fee-stat-val {
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    .fee-progress-track {
+      height: 7px;
+      background: rgba(6, 9, 18, 0.65);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 10px;
+    }
+
+    .fee-progress-fill {
+      width: 60%;
+      height: 100%;
+      background: linear-gradient(90deg, #10b981 0%, #34d399 100%);
+      border-radius: 999px;
+    }
+
+    .fee-note {
+      font-size: 0.85rem;
+      color: #fef3c7;
+    }
+
+    /* Route Corridor Visualizer */
+    .corridor-card {
+      background: #090e1a;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 20px;
+      margin-bottom: 22px;
+    }
+
+    .corridor-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .corridor-title {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 1.3px;
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    .corridor-meta {
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+
+    .route-nodes {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .node-city {
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    .node-sub {
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
+
+    .progress-track {
+      height: 8px;
+      background: rgba(148, 163, 184, 0.16);
+      border-radius: 999px;
+      overflow: hidden;
+      position: relative;
+      margin: 10px 0 8px;
+    }
+
+    .progress-fill {
+      width: 86%;
+      height: 100%;
+      background: linear-gradient(90deg, #10b981 0%, #d4af37 70%, #f5dc86 100%);
+      border-radius: 999px;
+      box-shadow: 0 0 12px rgba(212, 175, 55, 0.45);
+    }
+
+    .progress-caption {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
+
+    /* Info Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin: 20px 0;
+    }
+
+    .info-box {
+      background: #0a101d;
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 14px 16px;
+      transition: border-color 0.2s;
+    }
+
+    .info-box:hover {
+      border-color: rgba(212, 175, 55, 0.3);
+    }
+
+    .label {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 1.1px;
+      color: var(--muted);
+      margin-bottom: 5px;
+      font-weight: 600;
+    }
+
+    .value {
+      font-size: 0.94rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .value-clear { color: var(--success-bright); }
+    .value-warn { color: var(--warn-bright); }
+
+    /* Chain of Custody Timeline */
+    .timeline {
+      margin-top: 26px;
+      border-top: 1px solid var(--border);
+      padding-top: 22px;
+    }
+
+    .timeline h3 {
+      font-size: 0.86rem;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: var(--gold);
+      margin-bottom: 18px;
+      font-weight: 700;
+    }
+
+    .step {
+      display: flex;
+      gap: 16px;
+      padding-bottom: 20px;
+      position: relative;
+    }
+
+    .step:not(:last-child)::before {
+      content: "";
+      position: absolute;
+      left: 6px;
+      top: 20px;
+      bottom: 0;
+      width: 2px;
+      background: rgba(148, 163, 184, 0.2);
+    }
+
+    .step.done:not(:last-child)::before {
+      background: rgba(16, 185, 129, 0.45);
+    }
+
+    .step:last-child { padding-bottom: 0; }
+
+    .dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      margin-top: 4px;
+      flex-shrink: 0;
+      background: #1e293b;
+      border: 2px solid #475569;
+      position: relative;
+      z-index: 2;
+    }
+
+    .step.done .dot {
+      background: var(--success);
+      border-color: var(--success-bright);
+      box-shadow: 0 0 10px rgba(16, 185, 129, 0.55);
+    }
+
+    .step.active .dot {
+      background: var(--gold);
+      border-color: var(--gold-bright);
+      box-shadow: 0 0 12px rgba(212, 175, 55, 0.8);
+    }
+
+    .step-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 3px;
+    }
+
+    .step-title { font-weight: 700; font-size: 0.94rem; }
+    .step-time { font-size: 0.74rem; color: var(--gold-bright); font-weight: 600; }
+    .step-desc { color: var(--muted); font-size: 0.85rem; }
+
+    /* Actions Footer */
+    .actions {
+      margin-top: 24px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .auth-seal {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .auth-seal strong {
+      color: #cbd5e1;
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .action-btns {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* Live Support Banner */
+    .support-card {
+      margin-top: 22px;
+      padding: 22px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      border-color: var(--gold-border);
+    }
+
+    .support-info {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      flex: 1;
+      min-width: 230px;
+    }
+
+    .support-info h2 {
+      font-size: 1.02rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .response-pill {
+      font-size: 0.68rem;
+      background: var(--success-soft);
+      color: var(--success-bright);
+      border: 1px solid var(--success-border);
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+    }
+
+    .support-info p {
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    /* Protocol FAQ Accordion */
+    .faq-section {
+      margin-top: 22px;
+      padding: 22px 24px;
+    }
+
+    .faq-section h3 {
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: var(--gold);
+      margin-bottom: 12px;
+      font-weight: 700;
+    }
+
+    details {
+      border-top: 1px solid var(--border);
+      padding: 13px 0;
+    }
+
+    details:first-of-type { border-top: none; padding-top: 4px; }
+    details:last-of-type { padding-bottom: 2px; }
+
+    summary {
+      list-style: none;
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    summary::-webkit-details-marker { display: none; }
+
+    summary::after {
+      content: "+";
+      color: var(--gold);
+      font-size: 1.15rem;
+      font-weight: 500;
+    }
+
+    details[open] summary::after {
+      content: "−";
+    }
+
+    details p {
+      margin-top: 8px;
+      font-size: 0.85rem;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    /* Toast notification */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #101726;
+      color: var(--gold-bright);
+      border: 1px solid var(--gold-border);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.55);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 90;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    footer {
+      text-align: center;
+      padding: 26px 18px;
+      color: var(--muted);
+      font-size: 0.74rem;
+      letter-spacing: 1.3px;
+      border-top: 1px solid var(--border);
+      background: rgba(6, 9, 18, 0.85);
+    }
+
+    .footer-sub {
+      margin-top: 6px;
+      font-size: 0.7rem;
+      letter-spacing: 0.5px;
+      color: #64748b;
+    }
+
+    @media (max-width: 560px) {
+      .brand { font-size: 1.25rem; letter-spacing: 2px; }
+      .search-card, .result-body, .support-card, .faq-section { padding: 18px 16px; }
+      .result-header { padding: 16px; }
+      .telemetry-right .est-clock { display: none; }
+      .t-box { min-width: 52px; padding: 7px 9px; }
+      .fee-breakdown { grid-template-columns: 1fr; }
+    }
+
+    @media print {
+      body { background: #fff !important; color: #111 !important; }
+      .telemetry-bar, .search-card, .btn-outline, .support-card, .faq-section, .copy-chip, .toast { display: none !important; }
+      .result { display: block !important; box-shadow: none !important; border: 1px solid #cbd5e1 !important; background: #fff !important; }
+      .result-header, .info-box, .corridor-card, .countdown-panel, .fee-banner, .fee-stat { background: #f8fafc !important; color: #111 !important; border-color: #cbd5e1 !important; }
+      .value, .step-title, .tracking-code, .brand, .node-city, .fee-stat-val { color: #111 !important; -webkit-text-fill-color: #111 !important; }
+      .fee-note, .step-desc, .label, .fee-stat-lbl { color: #334155 !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="telemetry-bar">
+    <div class="telemetry-left">
+      <span class="pulse-dot"></span>
+      <span>SVM Dispatch Online</span>
+    </div>
+    <div class="telemetry-right">
+      <span id="estClock" class="mono est-clock">Dayton, OH (EST)</span>
+      <button class="nav-chat-link" onclick="openLiveChat()">Live Support</button>
+    </div>
+  </div>
+
+  <header>
+    <div class="crest-wrap" aria-hidden="true">
+      <svg width="30" height="30" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M16 2.5L28 7.5V15.5C28 22.8 22.8 27.9 16 30C9.2 27.9 4 22.8 4 15.5V7.5L16 2.5Z" stroke="url(#goldGrad)" stroke-width="2"/>
+        <path d="M10.5 13L16 19.5L21.5 13" stroke="url(#goldGrad)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M16 8.5V19" stroke="url(#goldGrad)" stroke-width="2" stroke-linecap="round"/>
+        <defs>
+          <linearGradient id="goldGrad" x1="4" y1="2.5" x2="28" y2="30" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#F5DC86"/>
+            <stop offset="1" stop-color="#C89D28"/>
+          </linearGradient>
+        </defs>
+      </svg>
+    </div>
+    <div class="brand">Smith Velocity Motors</div>
+    <div class="sub-brand">Executive Logistics &amp; Consignment Tracking &bull; Cincinnati, Ohio</div>
+  </header>
+
+  <main>
+    <section class="glass-card search-card">
+      <div class="search-kicker">Verified Chain-of-Custody Lookup</div>
+      <h1>Track Your Consignment</h1>
+      <p>Enter your official Smith Velocity Motors tracking ID to inspect live courier telemetry, fee ledger, and confirmed delivery window.</p>
+      <div class="search-row">
+        <input type="text" id="trackingInput" placeholder="TKN-488210-SVM" autocomplete="off" spellcheck="false" />
+        <button id="trackBtn" class="btn-primary" onclick="trackShipment()">Track Consignment</button>
+      </div>
+      <div id="errorMsg" class="error-msg">
+        Tracking number not found. Please verify your official SVM tracking ID and try again.
+      </div>
+    </section>
+
+    <div id="loader" class="loader">
+      <div class="spinner"></div>
+      <div id="loaderText" class="loader-text">Authenticating consignment record with SVM Dispatch...</div>
+    </div>
+
+    <section id="resultCard" class="glass-card result">
+      <div class="result-header">
+        <div>
+          <div class="label">Official SVM Tracking Number</div>
+          <div class="tracking-id-row">
+            <span class="tracking-code mono">TKN-488210-SVM</span>
+            <button class="copy-chip" onclick="copyText('TKN-488210-SVM', 'Tracking ID copied')">Copy ID</button>
+          </div>
+        </div>
+        <span class="badge-status">
+          <span class="pulse-dot-warn"></span>
+          Balance Due &bull; $200.00
+        </span>
+      </div>
+
+      <div class="result-body">
+        <!-- Live Countdown to Today 1:00 PM EST -->
+        <div class="countdown-panel">
+          <div class="countdown-info">
+            <h2 id="countdownTitle">Estimated Arrival Window &mdash; Today</h2>
+            <p>Thursday, December 24, 2026 &mdash; 1:00 PM EST</p>
+            <span>Direct courier dispatch assigned for Dayton, Ohio (45432)</span>
+          </div>
+          <div id="timerBoxes" class="timer-boxes">
+            <div class="t-box">
+              <div id="cdHours" class="t-num mono">--</div>
+              <div class="t-lbl">Hrs</div>
+            </div>
+            <div class="t-box">
+              <div id="cdMins" class="t-num mono">--</div>
+              <div class="t-lbl">Min</div>
+            </div>
+            <div class="t-box">
+              <div id="cdSecs" class="t-num mono">--</div>
+              <div class="t-lbl">Sec</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Fee & Payment Ledger -->
+        <div class="fee-banner">
+          <div class="fee-top">
+            <strong>Consignment Fee &amp; Clearance Ledger</strong>
+            <span class="fee-pill mono">60% PAID &bull; $200.00 REMAINING</span>
+          </div>
+          <div class="fee-breakdown">
+            <div class="fee-stat">
+              <div class="fee-stat-lbl">Total Fee</div>
+              <div class="fee-stat-val mono">$500.00</div>
+            </div>
+            <div class="fee-stat">
+              <div class="fee-stat-lbl">Amount Paid</div>
+              <div class="fee-stat-val mono value-clear">$300.00</div>
+            </div>
+            <div class="fee-stat">
+              <div class="fee-stat-lbl">Balance Due</div>
+              <div class="fee-stat-val mono value-warn">$200.00</div>
+            </div>
+          </div>
+          <div class="fee-progress-track">
+            <div class="fee-progress-fill"></div>
+          </div>
+          <p class="fee-note">
+            A verified payment of <strong>$300.00</strong> has been credited toward the <strong>$500.00</strong> consignment fee. Settlement of the remaining <strong>$200.00 balance</strong> completes release for today's <strong>1:00 PM EST</strong> delivery.
+          </p>
+        </div>
+
+        <!-- Visual Route Corridor -->
+        <div class="corridor-card">
+          <div class="corridor-top">
+            <span class="corridor-title">Active Transit Corridor &bull; I-75 North</span>
+            <span class="corridor-meta mono">DIST: ~54 MI &bull; STATUS: 86% COMPLETE</span>
+          </div>
+          <div class="route-nodes">
+            <div>
+              <div class="node-city">Cincinnati, OH</div>
+              <div class="node-sub">SVM Executive Hub</div>
+            </div>
+            <div style="text-align:right;">
+              <div class="node-city">Dayton, OH 45432</div>
+              <div class="node-sub">4040 Ken Klare Dr.</div>
+            </div>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill"></div>
+          </div>
+          <div class="progress-caption">
+            <span>$300.00 Paid Credited</span>
+            <span style="color:var(--gold-bright); font-weight:600;">ETA Today by 1:00 PM EST</span>
+          </div>
+        </div>
+
+        <!-- Consignment Specs Grid -->
+        <div class="grid">
+          <div class="info-box">
+            <div class="label">Estimated Delivery Date</div>
+            <div class="value">Today, Dec 24, 2026</div>
+          </div>
+          <div class="info-box">
+            <div class="label">Estimated Arrival Time</div>
+            <div class="value">By 1:00 PM EST</div>
+          </div>
+          <div class="info-box">
+            <div class="label">Total Consignment Fee</div>
+            <div class="value mono">$500.00</div>
+          </div>
+          <div class="info-box">
+            <div class="label">Verified Amount Paid</div>
+            <div class="value mono value-clear">$300.00 (Credited)</div>
+          </div>
+          <div class="info-box">
+            <div class="label">Remaining Balance Due</div>
+            <div class="value mono value-warn">$200.00 Due</div>
+          </div>
+          <div class="info-box">
+            <div class="label">Carrier Division</div>
+            <div class="value">Smith Velocity Motors (SVM)</div>
+          </div>
+          <div class="info-box">
+            <div class="label">Order / Job Reference</div>
+            <div class="value mono" style="font-size:0.86rem;">PO-147-006862409 / CF-88421-OH</div>
+          </div>
+          <div class="info-box">
+            <div class="label">Consignment Details</div>
+            <div class="value">NELSON/SMITH HV-BOX (48 lb)</div>
+          </div>
+          <div class="info-box" style="grid-column: 1 / -1;">
+            <div class="label">Recipient &amp; Destination Address</div>
+            <div class="value">Roger Smith &bull; 4040 Ken Klare Dr., Dayton, OH 45432 &bull; 937-478-6776</div>
+          </div>
+        </div>
+
+        <!-- Detailed Chain-of-Custody Timeline -->
+        <div class="timeline">
+          <h3>Chain-of-Custody Log</h3>
+          <div class="step done">
+            <div class="dot"></div>
+            <div style="flex:1;">
+              <div class="step-header">
+                <div class="step-title">Manifest Authorized &amp; Tamper-Sealed</div>
+                <span class="step-time mono">VERIFIED</span>
+              </div>
+              <div class="step-desc">Authorized by Wycliffe Anderson, Managing Director &mdash; Smith Velocity Motors, Cincinnati, OH.</div>
+            </div>
+          </div>
+          <div class="step done">
+            <div class="dot"></div>
+            <div style="flex:1;">
+              <div class="step-header">
+                <div class="step-title">Partial Fee Payment Received ($300.00 of $500.00)</div>
+                <span class="step-time mono" style="color:var(--success-bright);">$300.00 PAID</span>
+              </div>
+              <div class="step-desc">$300.00 payment verified and applied to the $500.00 consignment fee. Remaining balance stands at $200.00.</div>
+            </div>
+          </div>
+          <div class="step active">
+            <div class="dot"></div>
+            <div style="flex:1;">
+              <div class="step-header">
+                <div class="step-title">Executive Courier Dispatched &mdash; ETA 1:00 PM</div>
+                <span class="step-time mono">DEC 24 &bull; 01:00 PM EST</span>
+              </div>
+              <div class="step-desc">Courier assigned on the I-75 North corridor for today's 1:00 PM EST arrival window in Dayton, Ohio.</div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="dot"></div>
+            <div style="flex:1;">
+              <div class="step-header">
+                <div class="step-title">Final Balance Clearance &amp; Direct Handover</div>
+                <span class="step-time mono" style="color:var(--warn-bright);">$200.00 BALANCE</span>
+              </div>
+              <div class="step-desc">Direct signature handover to Roger Smith at 4040 Ken Klare Dr., Dayton, OH upon confirmation of the remaining $200.00 balance.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Executive Sign-Off & Tools -->
+        <div class="actions">
+          <div class="auth-seal">
+            <strong>Wycliffe Anderson &mdash; Managing Director</strong>
+            Smith Velocity Motors &bull; Executive Logistics Division
+          </div>
+          <div class="action-btns">
+            <button class="btn-outline" onclick="copyShareLink()">Copy Direct Link</button>
+            <button class="btn-outline" onclick="window.print()">Print Manifest</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Live Dispatch Support Card -->
+    <section class="glass-card support-card">
+      <div class="support-info">
+        <span class="pulse-dot" style="margin-top:6px;"></span>
+        <div>
+          <h2>Live Dispatch Support <span class="response-pill">Online</span></h2>
+          <p>Need to confirm balance clearance, gate access, or delivery instructions? Start a real-time chat directly with SVM Dispatch.</p>
+        </div>
+      </div>
+      <button class="btn-primary" onclick="openLiveChat()">Chat Live with Dispatch</button>
+    </section>
+
+    <!-- Protocol & Assurance FAQ -->
+    <section class="glass-card faq-section">
+      <h3>Delivery Protocol &amp; Client Assurance</h3>
+      <details>
+        <summary>What is the current fee and remaining balance?</summary>
+        <p>The total consignment fee is <strong>$500.00</strong>. Our ledger confirms <strong>$300.00</strong> has already been paid and credited, leaving a remaining balance of <strong>$200.00</strong> to finalize release.</p>
+      </details>
+      <details>
+        <summary>When is the estimated delivery in Dayton, Ohio?</summary>
+        <p>Your consignment is scheduled for arrival <strong>today, Thursday, December 24, 2026, by 1:00 PM EST</strong> at 4040 Ken Klare Dr., Dayton, OH 45432.</p>
+      </details>
+      <details>
+        <summary>How do I verify official SVM Dispatch communications?</summary>
+        <p>All official updates regarding your consignment and fee ledger are published directly on this portal and through the integrated <strong>Live Dispatch Support</strong> chat above.</p>
+      </details>
+    </section>
+  </main>
+
+  <div id="toast" class="toast">Copied to clipboard</div>
+
+  <footer>
+    SMITH VELOCITY MOTORS &bull; PREMIUM PROTECTION &bull; EXECUTIVE LEADERSHIP &bull; ENDURING VELOCITY
+    <div class="footer-sub">Cincinnati, Ohio &bull; Encrypted Consignment Verification Portal</div>
+  </footer>
+
+  <script>
+    const VALID_ID = "TKN-488210-SVM";
+    const input = document.getElementById("trackingInput");
+    const loader = document.getElementById("loader");
+    const loaderText = document.getElementById("loaderText");
+    const resultCard = document.getElementById("resultCard");
+    const errorMsg = document.getElementById("errorMsg");
+
+    // Live Dayton / Cincinnati (EST) Clock
+    function updateEstClock() {
+      const clockEl = document.getElementById("estClock");
+      if (!clockEl) return;
+      try {
+        const now = new Date();
+        const formatted = new Intl.DateTimeFormat("en-US", {
+          timeZone: "America/New_York",
+          hour: "2-digit",
+          minute: "2-digit",
+          second: "2-digit",
+          hour12: true
+        }).format(now);
+        clockEl.textContent = "OHIO (EST): " + formatted;
+      } catch (e) {
+        clockEl.textContent = "OHIO (EST)";
+      }
+    }
+    updateEstClock();
+    setInterval(updateEstClock, 1000);
+
+    // Live Countdown to Today, Thursday, Dec 24, 2026 1:00:00 PM EST (-05:00)
+    const targetTime = new Date("2026-12-24T13:00:00-05:00").getTime();
+    function updateCountdown() {
+      const diff = targetTime - Date.now();
+      const titleEl = document.getElementById("countdownTitle");
+      const boxesEl = document.getElementById("timerBoxes");
+
+      if (diff <= 0) {
+        titleEl.textContent = "Arrival Window Active — Courier En Route";
+        boxesEl.innerHTML = '<div class="badge-cleared"><span class="pulse-dot"></span>Active Delivery Window</div>';
+        return;
+      }
+
+      const hrs = Math.floor(diff / (1000 * 60 * 60));
+      const mins = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+      const secs = Math.floor((diff % (1000 * 60)) / 1000);
+
+      document.getElementById("cdHours").textContent = String(hrs).padStart(2, "0");
+      document.getElementById("cdMins").textContent = String(mins).padStart(2, "0");
+      document.getElementById("cdSecs").textContent = String(secs).padStart(2, "0");
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    input.addEventListener("keypress", function (e) {
+      if (e.key === "Enter") trackShipment();
+    });
+
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      toast.textContent = msg;
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 2200);
+    }
+
+    function copyText(text, label) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(label));
+      } else {
+        showToast(label);
+      }
+    }
+
+    function copyShareLink() {
+      const url = window.location.origin + window.location.pathname + "?id=" + VALID_ID;
+      copyText(url, "Direct tracking link copied");
+    }
+
+    function trackShipment(instant) {
+      const code = input.value.trim().toUpperCase();
+      errorMsg.style.display = "none";
+      resultCard.style.display = "none";
+
+      if (!code) {
+        errorMsg.textContent = "Please enter an official SVM tracking number.";
+        errorMsg.style.display = "block";
+        return;
+      }
+
+      if (instant && code === VALID_ID) {
+        resultCard.style.display = "block";
+        return;
+      }
+
+      loader.style.display = "block";
+      loaderText.textContent = "Authenticating consignment record with SVM Dispatch...";
+
+      setTimeout(() => {
+        loaderText.textContent = "Verifying fee ledger & courier telemetry...";
+      }, 320);
+
+      setTimeout(() => {
+        loader.style.display = "none";
+        if (code === VALID_ID) {
+          resultCard.style.display = "block";
+          resultCard.scrollIntoView({ behavior: "smooth", block: "start" });
+        } else {
+          errorMsg.textContent = "Tracking number not found. Please verify your official SVM tracking ID (e.g., TKN-488210-SVM).";
+          errorMsg.style.display = "block";
+        }
+      }, 720);
+    }
+
+    function openLiveChat() {
+      if (window.Tawk_API && typeof window.Tawk_API.maximize === "function") {
+        window.Tawk_API.maximize();
+      } else {
+        showToast("Connecting to SVM Live Dispatch...");
+        setTimeout(() => {
+          if (window.Tawk_API && typeof window.Tawk_API.maximize === "function") {
+            window.Tawk_API.maximize();
+          }
+        }, 900);
+      }
+    }
+
+    // Auto-open if ?id=TKN-488210-SVM is present in URL
+    (function checkUrlParam() {
+      const params = new URLSearchParams(window.location.search);
+      const idParam = params.get("id");
+      if (idParam) {
+        input.value = idParam.trim().toUpperCase();
+        trackShipment(true);
+      }
+    })();
+  </script>
+
+  <!--Start of Tawk.to Script-->
+  <script type="text/javascript">
+  var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
+  (function(){
+  var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];
+  s1.async=true;
+  s1.src='https://embed.tawk.to/6b2af1fc85a51c43c07df131/1kafs2h0o';
+  s1.charset='UTF-8';
+  s1.setAttribute('crossorigin','*');
+  s0.parentNode.insertBefore(s1,s0);
+  })();
+  </script>
+  <!--End of Tawk.to Script-->
+
+</body>
+</html>
